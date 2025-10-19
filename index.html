@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>助手くん | SEポートフォリオ</title>
+  <meta name="description" content="システムエンジニアのポートフォリオ。プロジェクト実績、スキル、経歴、連絡先。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E⚙️%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root { --bg:#0b0d10; --card:#12161b; --fg:#e7ecf3; --muted:#9db0c9; --accent:#7bd3ff; --border:#1b222b; }
+    :root.light { --bg:#f6f8fb; --card:#ffffff; --fg:#0b0d10; --muted:#58677a; --accent:#008cff; --border:#e8edf3; }
+    html,body{height:100%}
+    body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif}
+    .wrap{max-width:1000px;margin:auto;padding:28px}
+    header{display:flex;gap:18px;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:14px;align-items:center}
+    .avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#b3e5ff);display:grid;place-items:center;color:#00324e;font-weight:700}
+    h1{font-size:28px;line-height:1.2;margin:0}
+    .muted{color:var(--muted)}
+    .chip{display:inline-block;padding:4px 10px;border:1px solid var(--border);border-radius:999px;background:transparent;margin:4px 6px 0 0;font-size:13px}
+    .toolbar{display:flex;gap:10px;align-items:center}
+    .btn{border:1px solid var(--border);background:var(--card);color:var(--fg);padding:8px 12px;border-radius:10px;text-decoration:none}
+    .btn:hover{outline:1px solid var(--accent)}
+    .grid{display:grid;gap:16px}
+    .cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media (max-width:900px){.cols-3{grid-template-columns:1fr 1fr}}
+    @media (max-width:640px){.cols-3,.cols-2{grid-template-columns:1fr} header{flex-direction:column;align-items:flex-start}}
+    section{margin-top:28px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}
+    .card h3{margin:0 0 8px}
+    .tag{font-size:12px;border:1px solid var(--border);padding:2px 8px;border-radius:999px;margin-right:6px}
+    .row{display:flex;gap:12px;flex-wrap:wrap}
+    .project a{color:var(--accent);text-decoration:none}
+    .timeline{position:relative}
+    .tl-item{padding-left:18px;border-left:2px solid var(--border);margin-left:6px;margin-bottom:16px}
+    .tl-item .when{font-size:12px;color:var(--muted)}
+    footer{margin:32px 0;color:var(--muted);font-size:14px}
+    .kicker{letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-size:12px}
+    .hero{display:grid;gap:8px}
+    .hero .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+    code,pre{background:rgba(127,127,127,.08);border:1px solid var(--border);padding:2px 6px;border-radius:6px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="avatar" aria-hidden="true">SE</div>
+        <div>
+          <div class="kicker">Portfolio</div>
+          <h1>助手くん <span class="muted">/ System Engineer</span></h1>
+          <div class="muted">Web・業務アプリ・インフラ連携｜品質と保守性を重視した開発</div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button class="btn" id="themeBtn" aria-label="テーマ切替">🌓 テーマ</button>
+        <a class="btn" href="#contact">📫 連絡</a>
+        <a class="btn" href="./resume.pdf" target="_blank">📄 履歴書</a>
+        <a class="btn" href="https://github.com/USERNAME" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </header>
+
+    <section class="hero card">
+      <p class="kicker">About</p>
+      <h2 style="margin:0">課題を分解し、確実に動くソフトウェアへ。</h2>
+      <p>
+        要件定義〜運用まで一気通貫で支援。レガシー資産の活用とモダン化の両立が得意です。
+        パフォーマンス・エラーハンドリング・接続信頼性など“現場の痛み”を改善してきました。
+      </p>
+      <div class="row">
+        <span class="chip">ASP.NET / C#</span>
+        <span class="chip">SQL Server / ODBC</span>
+        <span class="chip">Excel VBA 連携</span>
+        <span class="chip">JavaScript / TypeScript</span>
+        <span class="chip">IIS / Windows</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="#projects">🚀 実績を見る</a>
+        <a class="btn" href="#experience">🧭 経歴</a>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>主なプロジェクト</h2>
+      <div class="grid cols-3">
+        <!-- Project 1 -->
+        <article class="card project">
+          <h3>大規模データ転送の信頼性改善</h3>
+          <p class="muted">ODBC 経由での 1万件超バッチ転送で接続エラーが発生する問題を解析し、リトライ・分割・タイムアウト最適化で MTBF を 10倍に。</p>
+          <div class="row"><span class="tag">C#</span><span class="tag">ADO / ODBC</span><span class="tag">Retry-Policy</span></div>
+          <p><a href="#" target="_blank">ソース/資料（任意）</a></p>
+        </article>
+        <!-- Project 2 -->
+        <article class="card project">
+          <h3>IE→Edge 移行でのCSV配布リデザイン</h3>
+          <p class="muted">クライアントローカル書き込みから ZIP 配布へ移行。キャッシュ無効化と一意 URL 付与でダウンロード不整合を解消。</p>
+          <div class="row"><span class="tag">Classic ASP</span><span class="tag">IIS</span><span class="tag">HTTP Cache</span></div>
+          <p><a href="#" target="_blank">技術ノート</a></p>
+        </article>
+        <!-- Project 3 -->
+        <article class="card project">
+          <h3>ASP.NET チェックボックスの正規化</h3>
+          <p class="muted">モデルバインディングへ移行し、複数値の混在を解消。保守性とテスト容易性を改善。</p>
+          <div class="row"><span class="tag">ASP.NET MVC/Razor</span><span class="tag">Model Binding</span></div>
+          <p><a href="#" target="_blank">コード抜粋</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>スキル</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>バックエンド</h3>
+          <ul>
+            <li>C# / .NET（Web/バッチ）</li>
+            <li>ADO.NET / ODBC / SQL 最適化</li>
+            <li>エラーハンドリング、リトライ、トランザクション</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>フロント・運用</h3>
+          <ul>
+            <li>HTML / CSS / JS、レガシー互換対応</li>
+            <li>IIS, Windows, CI（GitHub Actions 最小構成）</li>
+            <li>Excel VBA・CSV連携・社内運用改善</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>職務経歴</h2>
+      <div class="timeline">
+        <div class="tl-item">
+          <div><strong>システム会社｜SE</strong> — 要件定義〜運用</div>
+          <div class="when">20XX — 現在</div>
+          <div class="muted">社内基幹の刷新・運用改善。監視・障害対応の実地ノウハウをドキュメント化。</div>
+        </div>
+        <div class="tl-item">
+          <div><strong>受託・社内ツール開発</strong> — 小規模〜中規模</div>
+          <div class="when">20XX — 20XX</div>
+          <div class="muted">業務効率と人的エラー削減に寄与するツール群を継続開発。</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="writing">
+      <h2>発信</h2>
+      <div class="grid cols-2">
+        <article class="card">
+          <h3>技術記事</h3>
+          <ul>
+            <li><a href="#" target="_blank">ADO/ODBC の接続エラーと再送戦略の実例</a></li>
+            <li><a href="#" target="_blank">Edge 以降時代のダウンロード設計</a></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>登壇・社内共有</h3>
+          <ul>
+            <li>障害対応ふりかえりLT（5分）</li>
+            <li>VBA × .NET 連携ベストプラクティス</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="card">
+      <h2>連絡先</h2>
+      <p>メール: <a href="mailto:your.name@example.com">your.name@example.com</a>／ GitHub: <a href="https://github.com/USERNAME" target="_blank" rel="noopener">@USERNAME</a></p>
+    </section>
+
+    <footer>
+      <span>© <span id="year"></span> 助手くん. Built with GitHub Pages.</span>
+    </footer>
+  </div>
+
+  <script>
+    // 年
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // テーマ切替
+    const setTheme = t=>document.documentElement.classList.toggle('light',t==='light');
+    const saved = localStorage.getItem('theme')|| (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light':'dark');
+    setTheme(saved);
+    document.getElementById('themeBtn').addEventListener('click',()=>{
+      const cur=document.documentElement.classList.contains('light')?'light':'dark';
+      const next=cur==='light'?'dark':'light';
+      setTheme(next); localStorage.setItem('theme',next);
+    });
+  </script>
+</body>
+</html>
